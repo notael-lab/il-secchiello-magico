@@ -1,0 +1,15 @@
+{
+  "name": "Il Secchiello Magico",
+  "short_name": "Secchiello",
+  "description": "Disegni da colorare con il secchiello per bambini da 3 a 5 anni.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FFF6E5",
+  "theme_color": "#FFF6E5",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
