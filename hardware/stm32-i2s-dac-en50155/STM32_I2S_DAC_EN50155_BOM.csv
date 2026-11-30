@@ -1,0 +1,58 @@
+Designatori;Q.ta;Valore;Footprint;Costruttore;MPN;Descrizione
+C1, C2;2;4n7 2kV;C1812;;;"Ceramico 4.7 nF 2 kV X7R 1812 (Y verso PE; classe Y2 se richiesto)"
+C3;1;1u;C1210;;;Ceramico 1 uF 100V X7R 1210 (filtro X)
+C4;1;2u2;C1210;;;Ceramico 2.2 uF 100V X7R 1210
+C5, C6;2;220u 50V;CAP_SMD_10X10;Panasonic;EEE-FK1H221P;Elettrolitico 220 uF 50 V, -40...+105 C, lunga vita (hold-up classe S2)
+C7;1;10u;C1206;;;Ceramico 10 uF 16V X7R 1206
+C9;1;4n7 2kV;C1812;;;Ceramico 4.7 nF 2 kV X7R 1812: accoppiamento RF massa logica -> PE
+C10, C12;2;1u;C0805;;;Ceramico 1 uF 25V X7R 0805
+C11, C13, C38;3;2u2;C0805;;;Ceramico 2.2 uF 16V X7R 0805
+C14, C20, C21, C22, C23, C25, C28, C31, C33, C35, C42;11;100n;C0603;;;Condensatore ceramico 100n 50V X7R 0603
+C24;1;4u7;C0805;;;Ceramico 4.7 uF 16V X7R 0805
+C26, C39, C43;3;1u;C0805;;;Ceramico 1 uF 16V X7R 0805
+C27;1;10n;C0603;;;Condensatore ceramico 10n 50V X7R 0603
+C29, C30;2;12p;C0603;;;Ceramico 12 pF 50V C0G 0603
+C32, C34, C36;3;10u;C0805;;;Ceramico 10 uF 10V X7R 0805
+C37;1;2u2;C0805;;;Ceramico 2.2 uF 16V X7R 0805 (charge pump)
+C40, C41;2;2n2;C0603;;;Ceramico 2.2 nF 50V C0G 0603 (filtro RC uscita)
+C44;1;4n7 2kV;C1812;;;Ceramico 4.7 nF 2 kV X7R 1812: schermo USB -> massa
+D1;1;STPS2H100A;SMA;STMicroelectronics;STPS2H100A;Schottky 100 V 2 A: protezione inversione polarita' e blocco hold-up
+D2;1;SMCJ33CA;SMC;Littelfuse;SMCJ33CA;TVS bidirezionale 1500 W, Vwm 33 V (sovratensioni / surge)
+D3;1;SMAJ6.0A;SMA;Littelfuse;SMAJ6.0A;TVS 400 W 6 V, protezione rail 5 V
+D4, D5, D10;3;verde;LED0805;Kingbright;APT2012LZGCK;LED verde 0805, -40...+85 C
+D11;1;rosso;LED0805;Kingbright;APT2012SURCK;LED rosso 0805, -40...+85 C
+D12;1;giallo;LED0805;Kingbright;APT2012SYCK;LED giallo 0805, -40...+85 C
+D13;1;blu;LED0805;Kingbright;APT2012QBC/D;LED blu 0805, -40...+85 C
+D30, D31;2;PESD5V0S1BA;SOD323;Nexperia;PESD5V0S1BA;Protezione ESD bidirezionale 5 V SOD-323
+F1;1;1A T;FUSE2410;Littelfuse;0154001.DRT;Fusibile SMD NANO2 1 A ritardato 125V
+FB1;1;220R@100M;FB0603;Murata;BLM18PG221SN1D;Ferrite 220 ohm @100 MHz 1.4 A 0603
+FB2;1;220R@100M;FB0603;Murata;BLM18PG221SN1D;Ferrite 220 ohm @100 MHz 0603 (VDDA)
+J1;1;IN 24VDC;TB3_5.08;Phoenix Contact;MSTB 2,5/3-G-5,08 (1757488) + spina MSTB 2,5/3-ST-5,08;Morsettiera innestabile 3 poli passo 5.08, ingresso batteria veicolo
+J2;1;SWD;SWD_2X5_1.27;Samtec;FTSH-105-01-L-DV-K;Header 2x5 1.27 mm Cortex Debug (SWD), solo produzione/manutenzione
+J3;1;LINE OUT;TB3_3.81;Phoenix Contact;MC 1,5/3-G-3,81 (1803280) + spina;Morsettiera innestabile 3 poli passo 3.81: uscita linea verso amplificatore PA
+J4;1;USB-B;USB_B_THT;Wurth Elektronik;61400416121;Connettore USB 2.0 tipo B femmina THT (robusto, porta di manutenzione)
+L1;1;2x1mH 1A;CMC_SMD_4;-;da definire (es. Wurth WE-SL5 / Bourns SRF);Induttanza modo comune 2x1 mH, >=1 A, 100 V, -40...+125 C
+L2;1;90R@100M;CMC_0805_4;Wurth Elektronik;744231091;Induttanza modo comune USB 90 ohm @100 MHz 0805
+R1;1;1M;R1206;;;Resistore 1 M 1206 200 V: scarica statica massa logica -> PE
+R2;1;10k;R0805;;;Resistore 10k 1% 0805 0.125W (LED ingresso)
+R3;1;680;R0603;;;Resistore 680 1% 0603 0.1W
+R4, R5, R10, R11;4;10k;R0603;;;Resistore 10k 1% 0603 0.1W
+R12, R13, R14;3;1k;R0603;;;Resistore 1k 1% 0603 0.1W
+R15;1;150;R0603;;;Resistore 150 1% 0603 0.1W
+R30, R31, R32, R33;4;33;R0603;;;Resistore 33 ohm 0603: terminazione serie linea I2S
+R34;1;0 DNP;R0603;;;0 ohm NON MONTATO: con R34 montata e R30 tolta il DAC usa il PLL interno su BCK
+R35;1;10k;R0603;;;Pull-down 10k: DAC in mute durante il reset
+R36, R37;2;470;R0603;;;Resistore 470 1% 0603 0.1W
+R40, R41;2;22;R0603;;;Resistore 22 ohm 0603: adattamento impedenza USB FS
+R42;1;1k5;R0603;;;Pull-up 1.5k su D+ comandato da PC8 (soft-connect)
+R43;1;22k;R0603;;;Resistore 22k 1% 0603 0.1W
+R44;1;33k;R0603;;;Resistore 33k 1% 0603 0.1W
+R45;1;1M;R1206;;;Resistore 1 M 1206 200 V: schermo USB -> massa
+TP1, TP2, TP3, TP4;4;TP;TP_1.5;;;Test point
+TP5, TP6;2;TP;TP_1.5;;;Test point (lato primario)
+U1;1;TEN 8-2411WI;DIP24_MOD;TRACO Power;TEN 8-2411WI;DC/DC isolato 8 W, 9-36 VDC -> 5 V 1.6 A, certificato EN 50155, DIP-24
+U2, U3;2;TLV75533PDBVR;SOT23-5;Texas Instruments;TLV75533PDBVR;LDO 3.3 V 500 mA, -40...+125 C
+U4;1;STM32F103RCT6;LQFP64;STMicroelectronics;STM32F103RCT6 (variante -40...+105 C: STM32F103RCT7);MCU Cortex-M3 72 MHz, 256 KB Flash, I2S2/3, USB FS, LQFP64
+U5;1;PCM5102AQPWRQ1;TSSOP20;Texas Instruments;PCM5102AQPWRQ1;DAC audio stereo 32 bit 384 kHz I2S, 2.1 Vrms, AEC-Q100 -40...+125 C, TSSOP-20
+U6;1;USBLC6-2SC6;SOT23-6;STMicroelectronics;USBLC6-2SC6;Protezione ESD USB IEC 61000-4-2 livello 4
+Y1;1;8MHz;XTAL3225;-;da definire (8 MHz, CL 10 pF, +/-20 ppm, -40...+85 C, 3225);Quarzo 8 MHz SMD 3.2x2.5 (HSE -> PLL 72 MHz / USB 48 MHz)
