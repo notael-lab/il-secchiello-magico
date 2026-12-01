@@ -35,7 +35,7 @@ def item_list(res):
             items.append((L, LineString([a, b]).buffer(t.width / 2, 12), t.net, "track", f"traccia {t.net}", None))
     for vk, v in enumerate(res.vias):
         for L in LAYERS:
-            r = v.d / 2 if L in ("L1", "L4") else v.drill / 2 + 0.25
+            r = v.d / 2   # via con pad 0.6 mm uguale su tutti i layer
             items.append((L, Point(v.x, v.y).buffer(r, 16), v.net, "via", f"via {v.net}", ("V", vk)))
     return items
 
