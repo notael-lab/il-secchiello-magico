@@ -1,10 +1,10 @@
 Designatori;Q.ta;Valore;Footprint;Costruttore;MPN;Descrizione
-C1, C2;2;4n7 2kV;C1812;;;"Ceramico 4.7 nF 2 kV X7R 1812 (Y verso PE; classe Y2 se richiesto)"
+C1, C2;2;4n7 Y2;CAP_DISC_7.5;;da definire (Y2, es. Murata serie DE2);Ceramico a disco 4.7 nF classe Y2 300 VAC, passo 7.5 mm (primario -> PE)
 C3;1;1u;C1210;;;Ceramico 1 uF 100V X7R 1210 (filtro X)
 C4;1;2u2;C1210;;;Ceramico 2.2 uF 100V X7R 1210
 C5, C6;2;220u 50V;CAP_SMD_10X10;Panasonic;EEE-FK1H221P;Elettrolitico 220 uF 50 V, -40...+105 C, lunga vita (hold-up classe S2)
 C7;1;10u;C1206;;;Ceramico 10 uF 16V X7R 1206
-C9;1;4n7 2kV;C1812;;;Ceramico 4.7 nF 2 kV X7R 1812: accoppiamento RF massa logica -> PE
+C9;1;4n7 Y2;CAP_DISC_7.5;;da definire (Y2, es. Murata serie DE2);Ceramico a disco 4.7 nF classe Y2 300 VAC, passo 7.5 mm (massa logica -> PE)
 C10, C12;2;1u;C0805;;;Ceramico 1 uF 25V X7R 0805
 C11, C13, C38;3;2u2;C0805;;;Ceramico 2.2 uF 16V X7R 0805
 C14, C20, C21, C22, C23, C25, C28, C31, C33, C35, C42;11;100n;C0603;;;Condensatore ceramico 100n 50V X7R 0603
@@ -27,13 +27,14 @@ D30, D31;2;PESD5V0S1BA;SOD323;Nexperia;PESD5V0S1BA;Protezione ESD bidirezionale 
 F1;1;1A T;FUSE2410;Littelfuse;0154001.DRT;Fusibile SMD NANO2 1 A ritardato 125V
 FB1;1;220R@100M;FB0603;Murata;BLM18PG221SN1D;Ferrite 220 ohm @100 MHz 1.4 A 0603
 FB2;1;220R@100M;FB0603;Murata;BLM18PG221SN1D;Ferrite 220 ohm @100 MHz 0603 (VDDA)
-J1;1;IN 24VDC;TB3_5.08;Phoenix Contact;MSTB 2,5/3-G-5,08 (1757488) + spina MSTB 2,5/3-ST-5,08;Morsettiera innestabile 3 poli passo 5.08, ingresso batteria veicolo
+J1;1;IN 24VDC;TB2_5.08;Phoenix Contact;MSTB 2,5/2-G-5,08 + spina MSTB 2,5/2-ST-5,08;Morsettiera innestabile 2 poli passo 5.08, ingresso batteria veicolo
 J2;1;SWD;SWD_2X5_1.27;Samtec;FTSH-105-01-L-DV-K;Header 2x5 1.27 mm Cortex Debug (SWD), solo produzione/manutenzione
 J3;1;LINE OUT;TB3_3.81;Phoenix Contact;MC 1,5/3-G-3,81 (1803280) + spina;Morsettiera innestabile 3 poli passo 3.81: uscita linea verso amplificatore PA
 J4;1;USB-B;USB_B_THT;Wurth Elektronik;61400416121;Connettore USB 2.0 tipo B femmina THT (robusto, porta di manutenzione)
 L1;1;2x1mH 1A;CMC_SMD_4;-;da definire (es. Wurth WE-SL5 / Bourns SRF);Induttanza modo comune 2x1 mH, >=1 A, 100 V, -40...+125 C
 L2;1;90R@100M;CMC_0805_4;Wurth Elektronik;744231091;Induttanza modo comune USB 90 ohm @100 MHz 0805
-R1;1;1M;R1206;;;Resistore 1 M 1206 200 V: scarica statica massa logica -> PE
+MH1;1;M3 PE;MH_3.2_PE;-;-;Foro di fissaggio M3 metallizzato: collegamento PE alla cassa tramite vite
+R1;1;1M;R2512;;;Resistore 1 M 2512 1 W alta tensione: scarica statica massa logica -> PE
 R2;1;10k;R0805;;;Resistore 10k 1% 0805 0.125W (LED ingresso)
 R3;1;680;R0603;;;Resistore 680 1% 0603 0.1W
 R4, R5, R10, R11;4;10k;R0603;;;Resistore 10k 1% 0603 0.1W

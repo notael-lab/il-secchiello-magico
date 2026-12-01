@@ -82,7 +82,7 @@ def block_diagram(pdf):
         elif label:
             pdf.text((x1 + x2) / 2 + 2, (y1 + y2) / 2 + 1.5, label, 1.8, "SansB", C_NOTE, "left")
     y = 205
-    box(16, y, 42, 34, "Batteria veicolo", ("24 VDC nominali", "16.8...30 V continuo", "J1 + PE"), (1, 0.94, 0.9))
+    box(16, y, 42, 34, "Batteria veicolo", ("24 VDC nominali", "16.8...30 V continuo", "J1; PE su MH1"), (1, 0.94, 0.9))
     box(72, y, 56, 34, "Protezioni + filtro", ("fusibile, TVS 33 V bidir.", "anti-inversione Schottky", "CMC + X/Y cap, hold-up 10 ms"), (1, 0.94, 0.9))
     box(142, y, 50, 34, "DC/DC isolato", ("TRACO TEN 8-2411WI", "9-36 V -> 5 V 1.6 A", "EN 50155"), (1, 0.94, 0.9))
     box(206, y, 46, 34, "LDO 3.3 V x2", ("TLV75533 digitale", "TLV75533 analogico", "+ ferrite"))
@@ -185,7 +185,7 @@ def main():
         ]),
         ("Isolamento e masse", [
             "DC/DC TEN 8-2411WI isolato: la logica è separata dalla batteria",
-            "PE (cassa) collegata solo tramite C1/C2 (filtro Y) e R1//C9",
+            "PE (cassa) solo dal foro MH1, tramite C1/C2 (Y2) e R1//C9",
             "!Verificare compatibilità dei Y-cap con la prova di rigidità dielettrica",
             "Distanze in aria / superficiali primario-secondario secondo EN 50124-1",
             "Porta USB riferita alla massa logica (già isolata dal veicolo);",

@@ -149,6 +149,12 @@ def sym_testpoint(name):
     return _std_texts(s, 1.524, 0.5, 1.524, -1.5)
 
 
+def sym_mh(name):
+    s = Symbol(name, [Pin("PE", "1", 0, -g(1), "R90", "short", "pas", "off")])
+    s.circles += [(0, 1.27, 1.27, 0.254), (0, 1.27, 0.5, 0.254)]
+    return _std_texts(s, 2.0, 1.0, 2.0, -1.0)
+
+
 def sym_crystal4(name):
     pins = [Pin("1", "1", -g(3), 0, "R0", "short", "pas", "off"),
             Pin("3", "3", g(3), 0, "R180", "short", "pas", "off"),
@@ -295,9 +301,9 @@ def build_packages():
     xt.smds = [("1", -1.1, -0.8, 1.4, 1.15, 0), ("2", 1.1, -0.8, 1.4, 1.15, 0),
                ("3", 1.1, 0.8, 1.4, 1.15, 0), ("4", -1.1, 0.8, 1.4, 1.15, 0)]
     P["XTAL3225"] = xt
-    cm = Package("CMC_SMD_4", desc="Induttanza modo comune SMD 4 pad (es. 12x12)")
-    cm.smds = [("1", -5.0, 3.0, 2.5, 2.0, 0), ("2", -5.0, -3.0, 2.5, 2.0, 0),
-               ("3", 5.0, -3.0, 2.5, 2.0, 0), ("4", 5.0, 3.0, 2.5, 2.0, 0)]
+    cm = Package("CMC_SMD_4", desc="Induttanza modo comune SMD 4 pad (corpo circa 10x9 mm)")
+    cm.smds = [("1", -4.3, 2.5, 2.2, 1.8, 0), ("2", -4.3, -2.5, 2.2, 1.8, 0),
+               ("3", 4.3, -2.5, 2.2, 1.8, 0), ("4", 4.3, 2.5, 2.2, 1.8, 0)]
     P["CMC_SMD_4"] = cm
     cu = Package("CMC_0805_4", desc="Induttanza modo comune USB 0805 4 pad")
     cu.smds = [("1", -0.9, 0.45, 0.7, 0.4, 0), ("2", -0.9, -0.45, 0.7, 0.4, 0),
@@ -307,6 +313,15 @@ def build_packages():
     tp.smds = [("1", 0, 0, 1.5, 1.5, 100)]
     P["TP_1.5"] = tp
     P["TB3_5.08"] = pk_header_tht("TB3_5.08", 3, 5.08, 1.3, 2.4)
+    P["TB2_5.08"] = pk_header_tht("TB2_5.08", 2, 5.08, 1.3, 2.6)
+    P["R2512"] = pk_chip("R2512", 6.1, 1.4, 3.4, 2.0, 1.8)
+    dc = Package("CAP_DISC_7.5", desc="Condensatore ceramico a disco THT, passo 7.5 mm (Y2)")
+    dc.pads = [("1", -3.75, 0, 0.9, 1.8, "round"), ("2", 3.75, 0, 0.9, 1.8, "round")]
+    dc.lines = [(-5.0, -2.5, 5.0, -2.5), (-5.0, 2.5, 5.0, 2.5)]
+    P["CAP_DISC_7.5"] = dc
+    mh = Package("MH_3.2_PE", desc="Foro di fissaggio M3 metallizzato, collegato a PE (cassa)")
+    mh.pads = [("1", 0, 0, 3.2, 6.5, "round")]
+    P["MH_3.2_PE"] = mh
     P["TB3_3.81"] = pk_header_tht("TB3_3.81", 3, 3.81, 1.2, 2.0)
     sw = Package("SWD_2X5_1.27", desc="Header 2x5 passo 1.27 mm SMD (Cortex Debug)")
     for i in range(5):

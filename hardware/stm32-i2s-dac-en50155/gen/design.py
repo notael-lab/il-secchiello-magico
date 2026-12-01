@@ -1,6 +1,6 @@
 """Progetto: STM32F103 + DAC I2S PCM5102A-Q1, alimentazione EN 50155 24 VDC, USB, LED diagnostica."""
 from model import (G, g, Part, Sheet, sym_two_pin, sym_box, sym_testpoint, sym_crystal4,
-                   sym_cmc, build_packages)
+                   sym_cmc, sym_mh, build_packages)
 
 PROJECT = "STM32 I2S AUDIO DAC - EN 50155"
 DOCNO = "HW-AUD-001"
@@ -13,6 +13,7 @@ S = {k: sym_two_pin(k, k) for k in ("R", "C", "CP", "FB", "FUSE", "D", "SCHOTTKY
 S["TP"] = sym_testpoint("TP")
 S["XTAL4"] = sym_crystal4("XTAL4")
 S["CMC"] = sym_cmc("CMC")
+S["MH"] = sym_mh("MH")
 
 P_, IO, I, O, PW, NC_ = "pas", "io", "in", "out", "pwr", "nc"
 
@@ -64,7 +65,7 @@ S["USBLC6"] = sym_box("USBLC6", left=[("I/O1@1", "1", IO), ("I/O2@3", "3", IO), 
                       right=[("I/O1@6", "6", IO), ("I/O2@4", "4", IO), ("VBUS", "5", PW)],
                       width=g(6))
 
-S["CONN_PWR"] = sym_box("CONN_PWR", right=[("+VIN", "1", P_), ("-VIN", "2", P_), ("PE", "3", P_)],
+S["CONN_PWR"] = sym_box("CONN_PWR", right=[("+VIN", "1", P_), ("-VIN", "2", P_)],
                         width=g(4), pin_len="short")
 S["CONN_AUDIO"] = sym_box("CONN_AUDIO", left=[("L", "1", P_), ("GND", "2", P_), ("R", "3", P_)],
                           width=g(4), pin_len="short")
@@ -111,10 +112,12 @@ def LED(sheet, ref, color, mpn, gx, gy, anode, cathode="GND", rot=270):
 
 # =================================================================== FOGLIO 1
 s = 1
-add(s, "J1", "CONN_PWR", "TB3_5.08", "IN 24VDC", 12, 86, 0,
-    {"+VIN": "VIN_P_RAW", "-VIN": "VIN_N", "PE": "PE"},
-    MPN="MSTB 2,5/3-G-5,08 (1757488) + spina MSTB 2,5/3-ST-5,08", Costruttore="Phoenix Contact",
-    Descrizione="Morsettiera innestabile 3 poli passo 5.08, ingresso batteria veicolo")
+add(s, "J1", "CONN_PWR", "TB2_5.08", "IN 24VDC", 12, 86, 0,
+    {"+VIN": "VIN_P_RAW", "-VIN": "VIN_N"},
+    MPN="MSTB 2,5/2-G-5,08 + spina MSTB 2,5/2-ST-5,08", Costruttore="Phoenix Contact",
+    Descrizione="Morsettiera innestabile 2 poli passo 5.08, ingresso batteria veicolo")
+add(s, "MH1", "MH", "MH_3.2_PE", "M3 PE", 24, 79, 0, {"PE": "PE"}, MPN="-", Costruttore="-",
+    Descrizione="Foro di fissaggio M3 metallizzato: collegamento PE alla cassa tramite vite")
 add(s, "F1", "FUSE", "FUSE2410", "1A T", 28, 90, 0, {"1": "VIN_P_RAW", "2": "VIN_F"},
     MPN="0154001.DRT", Costruttore="Littelfuse", Descrizione="Fusibile SMD NANO2 1 A ritardato 125V")
 add(s, "D2", "TVSB", "SMC", "SMCJ33CA", 40, 86, 90, {"1": "VIN_N", "2": "VIN_F"},
@@ -146,14 +149,15 @@ add(s, "U1", "TEN8WI", "DIP24_MOD", "TEN 8-2411WI", 132, 86, 0,
 C(s, "C7", "10u", 146, 86, "+5V", "GND", pkg="C1206", desc="Ceramico 10 uF 16V X7R 1206")
 add(s, "D3", "TVSU", "SMA", "SMAJ6.0A", 152, 86, 90, {"A": "GND", "K": "+5V"},
     MPN="SMAJ6.0A", Costruttore="Littelfuse", Descrizione="TVS 400 W 6 V, protezione rail 5 V")
-C(s, "C1", "4n7 2kV", 22, 60, "VIN_F", "PE", pkg="C1812",
-  desc="Ceramico 4.7 nF 2 kV X7R 1812 (Y verso PE; classe Y2 se richiesto)")
-C(s, "C2", "4n7 2kV", 30, 60, "VIN_N", "PE", pkg="C1812",
-  desc="Ceramico 4.7 nF 2 kV X7R 1812 (Y verso PE; classe Y2 se richiesto)")
-R(s, "R1", "1M", 42, 60, "GND", "PE", pkg="R1206",
-  Descrizione="Resistore 1 M 1206 200 V: scarica statica massa logica -> PE")
-C(s, "C9", "4n7 2kV", 50, 60, "GND", "PE", pkg="C1812",
-  desc="Ceramico 4.7 nF 2 kV X7R 1812: accoppiamento RF massa logica -> PE")
+YDESC = "Ceramico a disco 4.7 nF classe Y2 300 VAC, passo 7.5 mm"
+C(s, "C1", "4n7 Y2", 22, 60, "VIN_F", "PE", pkg="CAP_DISC_7.5", desc=YDESC + " (primario -> PE)",
+  MPN="da definire (Y2, es. Murata serie DE2)")
+C(s, "C2", "4n7 Y2", 30, 60, "VIN_N", "PE", pkg="CAP_DISC_7.5", desc=YDESC + " (primario -> PE)",
+  MPN="da definire (Y2, es. Murata serie DE2)")
+R(s, "R1", "1M", 42, 60, "GND", "PE", pkg="R2512",
+  Descrizione="Resistore 1 M 2512 1 W alta tensione: scarica statica massa logica -> PE")
+C(s, "C9", "4n7 Y2", 50, 60, "GND", "PE", pkg="CAP_DISC_7.5", desc=YDESC + " (massa logica -> PE)",
+  MPN="da definire (Y2, es. Murata serie DE2)")
 # rail 3V3 digitale
 C(s, "C10", "1u", 64, 60, "+5V", "GND", pkg="C0805", desc="Ceramico 1 uF 25V X7R 0805")
 add(s, "U2", "TLV755", "SOT23-5", "TLV75533PDBVR", 80, 61, 0,

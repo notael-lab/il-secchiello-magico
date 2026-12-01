@@ -44,13 +44,18 @@
 <library name="rail_audio">
 <description>Libreria generata per il progetto. Footprint PRELIMINARI: sostituirli con quelli validati della libreria aziendale Altium.</description>
 <packages>
-<package name="TB3_5.08">
-<description>TB3_5.08</description>
-<pad name="1" x="0" y="0" drill="1.3" diameter="2.4" shape="square"/>
-<pad name="2" x="5.08" y="0" drill="1.3" diameter="2.4" shape="round"/>
-<pad name="3" x="10.16" y="0" drill="1.3" diameter="2.4" shape="round"/>
-<wire x1="-3.54" y1="-4" x2="13.7" y2="-4" width="0.127" layer="21"/>
-<wire x1="-3.54" y1="4" x2="13.7" y2="4" width="0.127" layer="21"/>
+<package name="TB2_5.08">
+<description>TB2_5.08</description>
+<pad name="1" x="0" y="0" drill="1.3" diameter="2.6" shape="square"/>
+<pad name="2" x="5.08" y="0" drill="1.3" diameter="2.6" shape="round"/>
+<wire x1="-3.54" y1="-4" x2="8.62" y2="-4" width="0.127" layer="21"/>
+<wire x1="-3.54" y1="4" x2="8.62" y2="4" width="0.127" layer="21"/>
+<text x="0" y="2" size="1" layer="25">&gt;NAME</text>
+<text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
+</package>
+<package name="MH_3.2_PE">
+<description>Foro di fissaggio M3 metallizzato, collegato a PE (cassa)</description>
+<pad name="1" x="0" y="0" drill="3.2" diameter="6.5" shape="round"/>
 <text x="0" y="2" size="1" layer="25">&gt;NAME</text>
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
@@ -93,11 +98,11 @@
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
 <package name="CMC_SMD_4">
-<description>Induttanza modo comune SMD 4 pad (es. 12x12)</description>
-<smd name="1" x="-5" y="3" dx="2.5" dy="2" layer="1" roundness="0"/>
-<smd name="2" x="-5" y="-3" dx="2.5" dy="2" layer="1" roundness="0"/>
-<smd name="3" x="5" y="-3" dx="2.5" dy="2" layer="1" roundness="0"/>
-<smd name="4" x="5" y="3" dx="2.5" dy="2" layer="1" roundness="0"/>
+<description>Induttanza modo comune SMD 4 pad (corpo circa 10x9 mm)</description>
+<smd name="1" x="-4.3" y="2.5" dx="2.2" dy="1.8" layer="1" roundness="0"/>
+<smd name="2" x="-4.3" y="-2.5" dx="2.2" dy="1.8" layer="1" roundness="0"/>
+<smd name="3" x="4.3" y="-2.5" dx="2.2" dy="1.8" layer="1" roundness="0"/>
+<smd name="4" x="4.3" y="2.5" dx="2.2" dy="1.8" layer="1" roundness="0"/>
 <text x="0" y="2" size="1" layer="25">&gt;NAME</text>
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
@@ -154,21 +159,21 @@
 <text x="0" y="2" size="1" layer="25">&gt;NAME</text>
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
-<package name="C1812">
-<description>Chip C1812</description>
-<smd name="1" x="-2.1" y="0" dx="1.3" dy="3.4" layer="1" roundness="0"/>
-<smd name="2" x="2.1" y="0" dx="1.3" dy="3.4" layer="1" roundness="0"/>
-<wire x1="-1.6" y1="1.9" x2="1.6" y2="1.9" width="0.127" layer="21"/>
-<wire x1="-1.6" y1="-1.9" x2="1.6" y2="-1.9" width="0.127" layer="21"/>
+<package name="CAP_DISC_7.5">
+<description>Condensatore ceramico a disco THT, passo 7.5 mm (Y2)</description>
+<pad name="1" x="-3.75" y="0" drill="0.9" diameter="1.8" shape="round"/>
+<pad name="2" x="3.75" y="0" drill="0.9" diameter="1.8" shape="round"/>
+<wire x1="-5" y1="-2.5" x2="5" y2="-2.5" width="0.127" layer="21"/>
+<wire x1="-5" y1="2.5" x2="5" y2="2.5" width="0.127" layer="21"/>
 <text x="0" y="2" size="1" layer="25">&gt;NAME</text>
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
-<package name="R1206">
-<description>Chip R1206</description>
-<smd name="1" x="-1.45" y="0" dx="1.15" dy="1.8" layer="1" roundness="0"/>
-<smd name="2" x="1.45" y="0" dx="1.15" dy="1.8" layer="1" roundness="0"/>
-<wire x1="-1" y1="1.1" x2="1" y2="1.1" width="0.127" layer="21"/>
-<wire x1="-1" y1="-1.1" x2="1" y2="-1.1" width="0.127" layer="21"/>
+<package name="R2512">
+<description>Chip R2512</description>
+<smd name="1" x="-3.05" y="0" dx="1.4" dy="3.4" layer="1" roundness="0"/>
+<smd name="2" x="3.05" y="0" dx="1.4" dy="3.4" layer="1" roundness="0"/>
+<wire x1="-2" y1="1.8" x2="2" y2="1.8" width="0.127" layer="21"/>
+<wire x1="-2" y1="-1.8" x2="2" y2="-1.8" width="0.127" layer="21"/>
 <text x="0" y="2" size="1" layer="25">&gt;NAME</text>
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
@@ -405,6 +410,24 @@
 <text x="0" y="2" size="1" layer="25">&gt;NAME</text>
 <text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
 </package>
+<package name="R1206">
+<description>Chip R1206</description>
+<smd name="1" x="-1.45" y="0" dx="1.15" dy="1.8" layer="1" roundness="0"/>
+<smd name="2" x="1.45" y="0" dx="1.15" dy="1.8" layer="1" roundness="0"/>
+<wire x1="-1" y1="1.1" x2="1" y2="1.1" width="0.127" layer="21"/>
+<wire x1="-1" y1="-1.1" x2="1" y2="-1.1" width="0.127" layer="21"/>
+<text x="0" y="2" size="1" layer="25">&gt;NAME</text>
+<text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
+</package>
+<package name="C1812">
+<description>Chip C1812</description>
+<smd name="1" x="-2.1" y="0" dx="1.3" dy="3.4" layer="1" roundness="0"/>
+<smd name="2" x="2.1" y="0" dx="1.3" dy="3.4" layer="1" roundness="0"/>
+<wire x1="-1.6" y1="1.9" x2="1.6" y2="1.9" width="0.127" layer="21"/>
+<wire x1="-1.6" y1="-1.9" x2="1.6" y2="-1.9" width="0.127" layer="21"/>
+<text x="0" y="2" size="1" layer="25">&gt;NAME</text>
+<text x="0" y="-3" size="1" layer="27">&gt;VALUE</text>
+</package>
 </packages><symbols>
 <symbol name="CONN_PWR">
 <wire x1="-5.08" y1="-5.08" x2="5.08" y2="-5.08" width="0.4064" layer="94"/>
@@ -415,7 +438,13 @@
 <text x="-5.08" y="-7.88" size="1.778" layer="96">&gt;VALUE</text>
 <pin name="+VIN" x="7.62" y="2.54" visible="both" length="short" direction="pas" rot="R180"/>
 <pin name="-VIN" x="7.62" y="0" visible="both" length="short" direction="pas" rot="R180"/>
-<pin name="PE" x="7.62" y="-2.54" visible="both" length="short" direction="pas" rot="R180"/>
+</symbol>
+<symbol name="MH">
+<circle x="0" y="1.27" radius="1.27" width="0.254" layer="94"/>
+<circle x="0" y="1.27" radius="0.5" width="0.254" layer="94"/>
+<text x="2" y="1" size="1.778" layer="95">&gt;NAME</text>
+<text x="2" y="-1" size="1.778" layer="96">&gt;VALUE</text>
+<pin name="PE" x="0" y="-2.54" visible="off" length="short" direction="pas" rot="R90"/>
 </symbol>
 <symbol name="FUSE">
 <wire x1="-2.54" y1="-0.762" x2="2.54" y2="-0.762" width="0.254" layer="94"/>
@@ -788,12 +817,11 @@
 <connect gate="G$1" pin="R" pad="3"/>
 </connects><technologies><technology name=""/></technologies></device></devices>
 </deviceset>
-<deviceset name="CONN_PWR_TB3_5_08" prefix="J" uservalue="yes">
+<deviceset name="CONN_PWR_TB2_5_08" prefix="J" uservalue="yes">
 <gates><gate name="G$1" symbol="CONN_PWR" x="0" y="0"/></gates>
-<devices><device name="" package="TB3_5.08"><connects>
+<devices><device name="" package="TB2_5.08"><connects>
 <connect gate="G$1" pin="+VIN" pad="1"/>
 <connect gate="G$1" pin="-VIN" pad="2"/>
-<connect gate="G$1" pin="PE" pad="3"/>
 </connects><technologies><technology name=""/></technologies></device></devices>
 </deviceset>
 <deviceset name="CONN_SWD_SWD_2X5_1_27" prefix="J" uservalue="yes">
@@ -864,6 +892,13 @@
 <connect gate="G$1" pin="2" pad="2"/>
 </connects><technologies><technology name=""/></technologies></device></devices>
 </deviceset>
+<deviceset name="C_CAP_DISC_7_5" prefix="C" uservalue="yes">
+<gates><gate name="G$1" symbol="C" x="0" y="0"/></gates>
+<devices><device name="" package="CAP_DISC_7.5"><connects>
+<connect gate="G$1" pin="1" pad="1"/>
+<connect gate="G$1" pin="2" pad="2"/>
+</connects><technologies><technology name=""/></technologies></device></devices>
+</deviceset>
 <deviceset name="FB_FB0603" prefix="FB" uservalue="yes">
 <gates><gate name="G$1" symbol="FB" x="0" y="0"/></gates>
 <devices><device name="" package="FB0603"><connects>
@@ -883,6 +918,12 @@
 <devices><device name="" package="LED0805"><connects>
 <connect gate="G$1" pin="A" pad="2"/>
 <connect gate="G$1" pin="K" pad="1"/>
+</connects><technologies><technology name=""/></technologies></device></devices>
+</deviceset>
+<deviceset name="MH_MH_3_2_PE" prefix="MH" uservalue="yes">
+<gates><gate name="G$1" symbol="MH" x="0" y="0"/></gates>
+<devices><device name="" package="MH_3.2_PE"><connects>
+<connect gate="G$1" pin="PE" pad="1"/>
 </connects><technologies><technology name=""/></technologies></device></devices>
 </deviceset>
 <deviceset name="PCM5102A_TSSOP20" prefix="U" uservalue="yes">
@@ -927,6 +968,13 @@
 <deviceset name="R_R1206" prefix="R" uservalue="yes">
 <gates><gate name="G$1" symbol="R" x="0" y="0"/></gates>
 <devices><device name="" package="R1206"><connects>
+<connect gate="G$1" pin="1" pad="1"/>
+<connect gate="G$1" pin="2" pad="2"/>
+</connects><technologies><technology name=""/></technologies></device></devices>
+</deviceset>
+<deviceset name="R_R2512" prefix="R" uservalue="yes">
+<gates><gate name="G$1" symbol="R" x="0" y="0"/></gates>
+<devices><device name="" package="R2512"><connects>
 <connect gate="G$1" pin="1" pad="1"/>
 <connect gate="G$1" pin="2" pad="2"/>
 </connects><technologies><technology name=""/></technologies></device></devices>
@@ -1083,10 +1131,15 @@
 <variantdefs/>
 <classes><class number="0" name="default" width="0" drill="0"/></classes>
 <parts>
-<part name="J1" library="rail_audio" deviceset="CONN_PWR_TB3_5_08" device="" value="IN 24VDC">
-<attribute name="MPN" value="MSTB 2,5/3-G-5,08 (1757488) + spina MSTB 2,5/3-ST-5,08"/>
+<part name="J1" library="rail_audio" deviceset="CONN_PWR_TB2_5_08" device="" value="IN 24VDC">
+<attribute name="MPN" value="MSTB 2,5/2-G-5,08 + spina MSTB 2,5/2-ST-5,08"/>
 <attribute name="COSTRUTTORE" value="Phoenix Contact"/>
-<attribute name="DESCRIZIONE" value="Morsettiera innestabile 3 poli passo 5.08, ingresso batteria veicolo"/>
+<attribute name="DESCRIZIONE" value="Morsettiera innestabile 2 poli passo 5.08, ingresso batteria veicolo"/>
+</part>
+<part name="MH1" library="rail_audio" deviceset="MH_MH_3_2_PE" device="" value="M3 PE">
+<attribute name="MPN" value="-"/>
+<attribute name="COSTRUTTORE" value="-"/>
+<attribute name="DESCRIZIONE" value="Foro di fissaggio M3 metallizzato: collegamento PE alla cassa tramite vite"/>
 </part>
 <part name="F1" library="rail_audio" deviceset="FUSE_FUSE2410" device="" value="1A T">
 <attribute name="MPN" value="0154001.DRT"/>
@@ -1145,17 +1198,20 @@
 <attribute name="COSTRUTTORE" value="Littelfuse"/>
 <attribute name="DESCRIZIONE" value="TVS 400 W 6 V, protezione rail 5 V"/>
 </part>
-<part name="C1" library="rail_audio" deviceset="C_C1812" device="" value="4n7 2kV">
-<attribute name="DESCRIZIONE" value="Ceramico 4.7 nF 2 kV X7R 1812 (Y verso PE; classe Y2 se richiesto)"/>
+<part name="C1" library="rail_audio" deviceset="C_CAP_DISC_7_5" device="" value="4n7 Y2">
+<attribute name="MPN" value="da definire (Y2, es. Murata serie DE2)"/>
+<attribute name="DESCRIZIONE" value="Ceramico a disco 4.7 nF classe Y2 300 VAC, passo 7.5 mm (primario -&gt; PE)"/>
 </part>
-<part name="C2" library="rail_audio" deviceset="C_C1812" device="" value="4n7 2kV">
-<attribute name="DESCRIZIONE" value="Ceramico 4.7 nF 2 kV X7R 1812 (Y verso PE; classe Y2 se richiesto)"/>
+<part name="C2" library="rail_audio" deviceset="C_CAP_DISC_7_5" device="" value="4n7 Y2">
+<attribute name="MPN" value="da definire (Y2, es. Murata serie DE2)"/>
+<attribute name="DESCRIZIONE" value="Ceramico a disco 4.7 nF classe Y2 300 VAC, passo 7.5 mm (primario -&gt; PE)"/>
 </part>
-<part name="R1" library="rail_audio" deviceset="R_R1206" device="" value="1M">
-<attribute name="DESCRIZIONE" value="Resistore 1 M 1206 200 V: scarica statica massa logica -&gt; PE"/>
+<part name="R1" library="rail_audio" deviceset="R_R2512" device="" value="1M">
+<attribute name="DESCRIZIONE" value="Resistore 1 M 2512 1 W alta tensione: scarica statica massa logica -&gt; PE"/>
 </part>
-<part name="C9" library="rail_audio" deviceset="C_C1812" device="" value="4n7 2kV">
-<attribute name="DESCRIZIONE" value="Ceramico 4.7 nF 2 kV X7R 1812: accoppiamento RF massa logica -&gt; PE"/>
+<part name="C9" library="rail_audio" deviceset="C_CAP_DISC_7_5" device="" value="4n7 Y2">
+<attribute name="MPN" value="da definire (Y2, es. Murata serie DE2)"/>
+<attribute name="DESCRIZIONE" value="Ceramico a disco 4.7 nF classe Y2 300 VAC, passo 7.5 mm (massa logica -&gt; PE)"/>
 </part>
 <part name="C10" library="rail_audio" deviceset="C_C0805" device="" value="1u">
 <attribute name="DESCRIZIONE" value="Ceramico 1 uF 25V X7R 0805"/>
@@ -1466,6 +1522,10 @@
 <attribute name="NAME" x="25.4" y="224.52" size="1.778" layer="95"/>
 <attribute name="VALUE" x="25.4" y="210.56" size="1.778" layer="96"/>
 </instance>
+<instance part="MH1" gate="G$1" x="60.96" y="200.66" smashed="yes" rot="R0">
+<attribute name="NAME" x="62.96" y="201.66" size="1.778" layer="95"/>
+<attribute name="VALUE" x="62.96" y="199.66" size="1.778" layer="96"/>
+</instance>
 <instance part="F1" gate="G$1" x="71.12" y="228.6" smashed="yes" rot="R0">
 <attribute name="NAME" x="68.58" y="230.2" size="1.778" layer="95"/>
 <attribute name="VALUE" x="68.58" y="225.4" size="1.778" layer="96"/>
@@ -1648,9 +1708,9 @@
 </net>
 <net name="PE" class="0">
 <segment>
-<pinref part="J1" gate="G$1" pin="PE"/>
-<wire x1="38.1" y1="215.9" x2="40.64" y2="215.9" width="0.1524" layer="91"/>
-<label x="40.64" y="215.9" size="1.778" layer="95" rot="R0"/>
+<pinref part="MH1" gate="G$1" pin="PE"/>
+<wire x1="60.96" y1="198.12" x2="60.96" y2="195.58" width="0.1524" layer="91"/>
+<label x="60.96" y="195.58" size="1.778" layer="95" rot="R270"/>
 </segment>
 <segment>
 <pinref part="C1" gate="G$1" pin="2"/>
