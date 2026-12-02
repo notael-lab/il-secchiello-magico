@@ -13,7 +13,10 @@ Schema elettrico: STM32F103RCT6 + DAC PCM5102A-Q1 (I2S), ingresso 24 VDC isolato
 | `STM32_I2S_DAC_EN50155.brd` | Layout PCB 100x100 mm, 4 layer, formato **EAGLE XML** (da importare in Altium insieme al `.sch`) |
 | `STM32_I2S_DAC_EN50155_PCB.pdf` | Anteprima del layout: riepilogo, vista composita, L1-L4, assemblaggio, mappa di isolamento |
 | `STM32_I2S_DAC_EN50155_routing.json` | Piste e via del routing (per rigenerare senza rifare il routing) |
-| `gen/` | Generatori Python: `python3 gen/build.py` (schema) e `python3 gen/build_pcb.py [--reuse]` (PCB). Servono `reportlab`, `numpy`, `scipy`, `shapely` |
+| `STM32_I2S_DAC_EN50155_MECC.pdf` | Tavole meccaniche del contenitore IP67 (7 fogli A3) |
+| `STM32_I2S_DAC_EN50155_CORPO.step`, `_COPERCHIO.step` | Modelli 3D del corpo e del coperchio, per la produzione |
+| `STM32_I2S_DAC_EN50155_ASSIEME.step` | Assieme 3D completo: contenitore, scheda semplificata, connettori, light pipe, viti |
+| `gen/` | Generatori Python: `python3 gen/build.py` (schema), `python3 gen/build_pcb.py [--reuse]` (PCB) e `python3 gen/build_mech.py` (meccanica). Servono `reportlab`, `numpy`, `scipy`, `shapely` e, per la meccanica, `cadquery` |
 
 ## Import in Altium Designer
 
@@ -42,3 +45,32 @@ Lo STM32F101 (Access line) non ha né la periferica I2S né l'USB. Per questo lo
 - Il PE arriva solo dal foro metallizzato MH1. Gli altri 3 fori M3 sono non metallizzati.
 - Il routing è stato fatto con un router a griglia scritto per questo progetto. La verifica DRC è stata fatta con geometria esatta e non trova errori: distanze, isolamento, connettività e bordo.
 - In Altium importa insieme `.sch` e `.brd` con l'Import Wizard EAGLE. Poi ricalcola i polygon pour e riesegui il DRC con le regole aziendali.
+
+## Contenitore IP67
+
+- Corpo e coperchio in EN AW-6082 T6 fresati dal pieno.
+  - Corpo: 170 x 180 x 46 mm, con due flange di fissaggio. Ingombro totale 210 x 180 x 54 mm.
+  - Finitura: conversione al Cr(III) e verniciatura a polvere RAL 7035 all'esterno.
+- Tenuta IP67 (EN 60529):
+  - cordone in silicone da 2,5 mm in una cava del coperchio, compresso al 26 %, con battuta metallo su metallo;
+  - 16 viti M4 fuori dalla guarnizione, in fori ciechi;
+  - connettori con O-ring sulla faccia esterna;
+  - valvola di compensazione a membrana ePTFE.
+- Connettori a pannello:
+  - X1: M12 cod. A 4 poli maschio, 24 VDC + PE;
+  - X2: M12 cod. A 5 poli femmina schermato, uscita audio;
+  - X3: USB-B IP67 con tappo.
+
+  I connettori sono cablati internamente ai morsetti della scheda (fili W1-W4).
+- Sei LED portati sul coperchio con light pipe, ciascuno con la sua marcatura: 24V IN, 3V3, RUN, ERR, AUDIO, USB.
+- Scheda fissata su 4 distanziali ricavati dal corpo, più un tampone elastico centrale contro le vibrazioni (EN 61373).
+  - Il PE arriva tramite MH1 e il distanziale.
+  - Il collegamento equipotenziale esterno è il punto M6 sulla flangia (EN 50153).
+- Le verifiche sono calcolate dal modello e riportate nel foglio 7:
+  - distanze tra il rame del primario e l'involucro;
+  - interferenze 3D;
+  - guarnizione e viteria;
+  - stime termiche e vibrazionali.
+- Da completare: i codici costruttore di connettori, valvola e light pipe, e le altezze reali dei componenti.
+
+  Gli STEP si possono importare in Altium per verificare gli ingombri.
