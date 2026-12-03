@@ -1,0 +1,10 @@
+{
+  "nome": "Banco collaudo HW-AUD n.1",
+  "dut": {"porta": null},
+  "alimentatore": {"tipo": "scpi", "indirizzo": "tcp:192.168.1.50:5025", "canale": null},
+  "audio": {"dispositivo": null, "fs": 48000, "campioni": 32768, "vrms_fs": [3.9, 3.9], "r_ingresso": 10000},
+  "programmatore": {"tipo": "openocd", "interfaccia": "interface/stlink.cfg"},
+  "firmware_collaudo": "../firmware/build/hwaud_testfw.elf",
+  "firmware_applicativo": null,
+  "cartella_verbali": "verbali"
+}

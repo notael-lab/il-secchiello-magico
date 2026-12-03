@@ -16,7 +16,9 @@ Schema elettrico: STM32F103RCT6 + DAC PCM5102A-Q1 (I2S), ingresso 24 VDC isolato
 | `STM32_I2S_DAC_EN50155_MECC.pdf` | Tavole meccaniche del contenitore IP67 (7 fogli A3) |
 | `STM32_I2S_DAC_EN50155_CORPO.step`, `_COPERCHIO.step` | Modelli 3D del corpo e del coperchio, per la produzione |
 | `STM32_I2S_DAC_EN50155_ASSIEME.step` | Assieme 3D completo: contenitore, scheda semplificata, connettori, light pipe, viti |
-| `gen/` | Generatori Python: `python3 gen/build.py` (schema), `python3 gen/build_pcb.py [--reuse]` (PCB) e `python3 gen/build_mech.py` (meccanica). Servono `reportlab`, `numpy`, `scipy`, `shapely` e, per la meccanica, `cadquery` |
+| `STM32_I2S_DAC_EN50155_COLLAUDO.pdf` | Procedura di collaudo HW-AUD-004: programmazione, isolamento, prova funzionale, tenuta, cablaggi di collaudo |
+| `collaudo/` | Firmware di collaudo, software PC di collaudo, verbale di esempio (vedi `collaudo/README.md`) |
+| `gen/` | Generatori Python: `python3 gen/build.py` (schema), `python3 gen/build_pcb.py [--reuse]` (PCB) e `python3 gen/build_mech.py` (meccanica), `python3 gen/build_collaudo.py` (procedura di collaudo). Servono `reportlab`, `numpy`, `scipy`, `shapely` e, per la meccanica, `cadquery` |
 
 ## Import in Altium Designer
 
@@ -74,3 +76,32 @@ Lo STM32F101 (Access line) non ha né la periferica I2S né l'USB. Per questo lo
 - Da completare: i codici costruttore di connettori, valvola e light pipe, e le altezze reali dei componenti.
 
   Gli STEP si possono importare in Altium per verificare gli ingombri.
+
+## Collaudo
+
+La procedura HW-AUD-004 divide il collaudo in due stadi. Entrambi sono eseguiti dallo stesso software (`collaudo/pc/collaudo.py`).
+
+**Stadio scheda**, a scheda nuda:
+- ispezione;
+- resistenze e tensioni di alimentazione;
+- programmazione SWD del firmware di collaudo;
+- prova funzionale.
+
+La prova funzionale verifica:
+- USB;
+- autotest;
+- LED;
+- livello, THD+N e diafonia dell'audio;
+- mute;
+- watchdog;
+- funzionamento a 16,8 V e a 30 V.
+
+**Stadio finale**, nel contenitore:
+- continuità PE;
+- resistenza di isolamento a 500 VDC;
+- rigidità dielettrica a 500 Vrms (primario contro secondario + PE);
+- prova funzionale ripetuta dai connettori a pannello;
+- tenuta a decadimento di pressione;
+- scrittura del record di collaudo in flash.
+
+I limiti sono in `collaudo/pc/limiti.json`. Le tabelle della procedura sono generate da questo stesso file.

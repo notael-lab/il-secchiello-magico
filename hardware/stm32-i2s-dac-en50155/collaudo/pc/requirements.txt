@@ -1,0 +1,4 @@
+numpy>=1.24
+pyserial>=3.5
+reportlab>=3.6
+sounddevice>=0.4   # solo per la scheda audio di misura (non serve in simulazione)

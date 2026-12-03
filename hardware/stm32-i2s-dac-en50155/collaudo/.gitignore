@@ -1,0 +1,5 @@
+firmware/build/*
+!firmware/build/hwaud_testfw.elf
+!firmware/build/hwaud_testfw.hex
+!firmware/build/hwaud_testfw.bin
+pc/verbali/
