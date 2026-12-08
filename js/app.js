@@ -133,10 +133,10 @@
       b.style.setProperty('--theme', th.color);
       b.style.setProperty('--i', t);
       b.setAttribute('aria-label', th.name);
-      let dots = '';
-      th.drawings.forEach((_, i) => { dots += `<i class="${isColored(t, i) ? 'on' : ''}"></i>`; });
+      const done = th.drawings.filter((_, i) => isColored(t, i)).length;
       b.innerHTML = `<span class="theme-art">${th.icon}</span>` +
-        `<span class="meta"><span class="label">${th.name}</span><span class="dots">${dots}</span></span>`;
+        `<span class="meta"><span class="label">${th.name}</span>` +
+        `<span class="progress" style="--p:${(done / th.drawings.length) * 100}%"><b></b></span></span>`;
       b.addEventListener('click', () => { sfx.tap(); go(`#/${t}`); });
       wrap.appendChild(b);
     });

@@ -1,5 +1,5 @@
 // Service worker: rende l'app utilizzabile anche senza connessione.
-const CACHE = 'secchiello-v2';
+const CACHE = 'secchiello-v3';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/drawings.js', 'js/app.js', 'icon.svg', 'manifest.webmanifest', 'fonts/fredoka-latin.woff2'];
 
 self.addEventListener('install', (e) => {
