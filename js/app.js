@@ -13,10 +13,14 @@
   const MAX_UNDO = 30;
 
   const PALETTE = [
-    '#FF3B30', '#FF9500', '#FFCC00', '#FFE66D', '#A3D82F', '#34C759', '#00A86B', '#5AC8FA',
-    '#007AFF', '#5856D6', '#AF52DE', '#FF2D92', '#FFB3C7', '#C68E5B', '#8E5A2E', '#9E9E9E',
-    '#2b2b2b', 'rainbow',
+    '#FF4D4D', '#FF8A3D', '#FFC83D', '#9BD94A', '#3DBE6B', '#1FA38A', '#7FD3F7', '#2F8CFF', '#7C5CFF',
+    '#FF5FA8', '#FFB8CF', '#F5C9A0', '#B97A4A', '#7A4B2A', '#A7A9B4', '#2E2A3B', '#FFFFFF', 'rainbow',
   ];
+  const NAMES = [
+    'Rosso', 'Arancione', 'Giallo', 'Verde chiaro', 'Verde', 'Verde acqua', 'Azzurro', 'Blu', 'Viola',
+    'Fucsia', 'Rosa', 'Pesca', 'Nocciola', 'Marrone', 'Grigio', 'Nero', 'Bianco', 'Arcobaleno',
+  ];
+  const INK = [46, 42, 59];
   // Note (scala pentatonica) suonate quando si sceglie un colore
   const NOTES = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568];
 
@@ -127,11 +131,12 @@
       const b = document.createElement('button');
       b.className = 'theme-card';
       b.style.setProperty('--theme', th.color);
-      b.style.setProperty('--delay', `${t * -0.4}s`);
+      b.style.setProperty('--i', t);
       b.setAttribute('aria-label', th.name);
       let dots = '';
-      th.drawings.forEach((_, i) => { dots += `<i class="${storageGet(keyOf(t, i) + ':thumb') ? 'on' : ''}"></i>`; });
-      b.innerHTML = `<span class="emoji">${th.emoji}</span><span class="label">${th.name}</span><span class="dots">${dots}</span>`;
+      th.drawings.forEach((_, i) => { dots += `<i class="${isColored(t, i) ? 'on' : ''}"></i>`; });
+      b.innerHTML = `<span class="theme-art">${th.icon}</span>` +
+        `<span class="meta"><span class="label">${th.name}</span><span class="dots">${dots}</span></span>`;
       b.addEventListener('click', () => { sfx.tap(); go(`#/${t}`); });
       wrap.appendChild(b);
     });
@@ -143,24 +148,37 @@
     use.setAttribute('href', state.muted ? '#i-sound-off' : '#i-sound-on');
   }
 
+  const isColored = (t, i) => !!storageGet(keyOf(t, i) + ':thumb');
+
   // ------------------------------------------------------------ galleria
   function renderGallery(t) {
     const th = THEMES[t];
     screens.gallery.style.setProperty('--theme', th.color);
-    $('#gallery-title').textContent = `${th.emoji} ${th.name}`;
+    $('#gallery-title').textContent = th.name;
+    $('#gallery-icon').innerHTML = th.icon;
+    const done = th.drawings.filter((_, i) => isColored(t, i)).length;
+    $('#gallery-progress').innerHTML = `<svg viewBox="0 0 24 24"><use href="#i-star"/></svg><span>${done}/${th.drawings.length}</span>`;
     const wrap = $('#drawings');
     wrap.innerHTML = '';
     th.drawings.forEach((d, i) => {
       const b = document.createElement('button');
       b.className = 'drawing-card';
+      b.style.setProperty('--i', i);
       b.setAttribute('aria-label', d.name);
       const thumb = storageGet(keyOf(t, i) + ':thumb');
-      if (thumb) b.classList.add('colored');
+      const frame = document.createElement('span');
+      frame.className = 'thumb';
       const img = new Image();
-      img.alt = d.name;
+      img.alt = '';
       img.draggable = false;
       img.src = thumb || svgUrl(d.svg);
-      b.appendChild(img);
+      frame.appendChild(img);
+      b.appendChild(frame);
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = d.name;
+      b.appendChild(name);
+      if (thumb) b.insertAdjacentHTML('beforeend', '<span class="badge"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>');
       b.addEventListener('click', () => { sfx.tap(); go(`#/${t}/${i}`); });
       wrap.appendChild(b);
     });
@@ -175,7 +193,7 @@
       b.className = 'swatch' + (c === 'rainbow' ? ' rainbow' : '') + (isLight(c) ? ' light' : '');
       if (c !== 'rainbow') b.style.setProperty('--c', c);
       b.setAttribute('role', 'radio');
-      b.setAttribute('aria-label', c === 'rainbow' ? 'Arcobaleno' : `Colore ${i + 1}`);
+      b.setAttribute('aria-label', NAMES[i]);
       b.addEventListener('click', () => selectColor(c, i));
       wrap.appendChild(b);
     });
@@ -185,14 +203,13 @@
   function isLight(c) {
     if (c === 'rainbow') return false;
     const [r, g, b] = hexToRgb(c);
-    return 0.299 * r + 0.587 * g + 0.114 * b > 225;
+    return 0.299 * r + 0.587 * g + 0.114 * b > 240;
   }
 
   function selectColor(c, i, silent) {
     state.color = c;
     document.querySelectorAll('.swatch').forEach((el, k) => el.setAttribute('aria-checked', PALETTE[k] === c ? 'true' : 'false'));
-    const shown = c === 'rainbow' ? '#AF52DE' : c;
-    document.documentElement.style.setProperty('--current', shown);
+    $('.current').style.setProperty('--paint', c === 'rainbow' ? 'url(#g-rainbow)' : c);
     const cur = $('.current');
     cur.classList.remove('bump');
     void cur.offsetWidth;
@@ -234,7 +251,7 @@
       const lum = 0.299 * px[k] + 0.587 * px[k + 1] + 0.114 * px[k + 2];
       const dark = Math.min(255, Math.max(0, ((255 - lum) * a * 255) / 210));
       bnd[p] = dark > 110 ? 1 : 0;
-      px[k] = 43; px[k + 1] = 43; px[k + 2] = 43;
+      px[k] = INK[0]; px[k + 1] = INK[1]; px[k + 2] = INK[2];
       px[k + 3] = dark;
     }
     lctx.putImageData(data, 0, 0);
@@ -530,7 +547,7 @@
     s.className = 'sparkle';
     s.style.left = clientX + 'px';
     s.style.top = clientY + 'px';
-    const cols = color === 'rainbow' ? ['#FF3B30', '#FFCC00', '#34C759', '#007AFF', '#AF52DE'] : [color];
+    const cols = color === 'rainbow' ? ['#FF4D4D', '#FFC83D', '#3DBE6B', '#2F8CFF', '#7C5CFF'] : [color === '#FFFFFF' ? '#E9E1D6' : color];
     let html = `<b style="--c:${cols[0]}"></b>`;
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * Math.PI * 2;
@@ -542,10 +559,10 @@
   }
 
   function confetti() {
-    const cols = PALETTE.filter((c) => c !== 'rainbow' && c !== '#2b2b2b');
+    const cols = PALETTE.filter((c) => c !== 'rainbow' && c !== '#2E2A3B' && c !== '#FFFFFF');
     for (let k = 0; k < 60; k++) {
       const c = document.createElement('div');
-      c.className = 'confetti';
+      c.className = 'confetti' + (k % 3 === 0 ? ' round' : '');
       c.style.left = Math.random() * 100 + 'vw';
       c.style.background = cols[k % cols.length];
       c.style.setProperty('--t', 1.6 + Math.random() * 1.6 + 's');

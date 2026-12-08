@@ -6,12 +6,13 @@
  * conta (quelle dopo coprono quelle prima), cosi' ogni zona chiusa diventa
  * un'area colorabile con il secchiello.
  *   class="l"     -> linea senza riempimento (bocche, baffi, raggi...)
- *   fill="#222"   -> parte scura che non si colora (occhi, nasi...)
+ *   fill="${INK}"  -> parte scura che non si colora (occhi, nasi...)
  */
 (function () {
   'use strict';
 
-  const D = 'fill="#222"';
+  const INK = '#2E2A3B';
+  const D = `fill="${INK}"`;
   const f = (n) => Math.round(n * 10) / 10;
 
   const eye = (x, y, r = 10) =>
@@ -149,7 +150,8 @@
     {
       name: 'Maiale',
       svg: `
-        <path d="M105 145 Q70 80 92 52 Q135 62 172 102 Z"/><path d="M295 145 Q330 80 308 52 Q265 62 228 102 Z"/>
+        <path d="M96 150 Q58 110 64 66 Q68 56 78 60 Q130 82 152 104 Z"/><path d="M104 128 Q82 104 80 80 Q116 94 134 108 Z"/>
+        <path d="M304 150 Q342 110 336 66 Q332 56 322 60 Q270 82 248 104 Z"/><path d="M296 128 Q318 104 320 80 Q284 94 266 108 Z"/>
         <circle cx="200" cy="205" r="115"/>
         ${eye(155, 172, 11)}${eye(245, 172, 11)}
         <circle cx="125" cy="245" r="16"/><circle cx="275" cy="245" r="16"/>
@@ -206,15 +208,19 @@
     {
       name: 'Elefante',
       svg: `
-        <path class="l" d="M345 235 Q370 255 360 290"/>
-        <rect x="140" y="275" width="45" height="90" rx="12"/>
-        <rect x="270" y="275" width="45" height="90" rx="12"/>
-        <ellipse cx="240" cy="240" rx="112" ry="80"/>
-        <path d="M80 220 Q52 285 74 332 Q86 352 102 336 Q86 292 114 240 Z"/>
-        <circle cx="125" cy="185" r="70"/>
-        <ellipse cx="170" cy="190" rx="45" ry="60"/>
-        ${eye(103, 170, 10)}
-        <path class="l" d="M75 220 Q90 232 105 224"/>
+        ${ground(368, 6)}
+        <path class="l" d="M348 222 Q372 240 364 272"/>
+        <path d="M358 266 Q372 272 368 288 Q356 286 358 266 Z"/>
+        <rect x="186" y="262" width="42" height="92" rx="16"/><rect x="298" y="262" width="42" height="92" rx="16"/>
+        <ellipse cx="250" cy="232" rx="106" ry="76"/>
+        <rect x="150" y="270" width="44" height="94" rx="16"/><rect x="262" y="270" width="44" height="94" rx="16"/>
+        <path d="M74 196 Q32 186 28 134 Q28 116 42 118 Q52 120 50 136 Q52 162 84 170 Z"/>
+        <circle cx="132" cy="176" r="72"/>
+        <path d="M168 122 Q226 112 230 176 Q232 238 176 236 Q150 232 152 196 Z"/>
+        <path d="M176 142 Q212 140 212 178 Q212 216 180 216 Q168 212 168 192 Z"/>
+        ${eye(112, 160, 10)}
+        <circle cx="96" cy="196" r="10"/>
+        <path class="l" d="M98 214 Q112 226 126 214"/>
       `,
     },
     {
@@ -665,10 +671,11 @@
       svg: `
         ${[170, 145, 120, 95, 70].map((r) => `<path d="M${200 - r} 300 A${r} ${r} 0 0 1 ${200 + r} 300 Z"/>`).join('')}
         ${cloud(50, 300, 0.85)}${cloud(350, 300, 0.85)}
-        <circle cx="340" cy="60" r="30"/>
-        <path d="M80 80 Q80 60 90 50 Q100 60 100 80 Q100 92 90 92 Q80 92 80 80 Z"/>
-        <path d="M120 40 Q120 20 130 10 Q140 20 140 40 Q140 52 130 52 Q120 52 120 40 Z"/>
+        ${rays(340, 62, 10, 34, 54, 0.22)}<circle cx="340" cy="62" r="34"/>
+        <path class="l" d="M60 70 Q70 60 80 70 Q90 60 100 70 M120 110 Q128 102 136 110 Q144 102 152 110"/>
         ${ground(370, 6)}
+        ${petals(110, 362, 5, 13, 8)}<circle cx="110" cy="362" r="8"/>
+        ${petals(290, 364, 5, 13, 8)}<circle cx="290" cy="364" r="8"/>
       `,
     },
     {
@@ -868,18 +875,92 @@
     },
   ];
 
+  // ---------------------------------------------------------------- ICONE DEI TEMI
+  // Illustrazioni a colori (riquadro 120x120) nello stesso stile dei disegni.
+  const iconWrap = (inner) =>
+    `<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+  const dotEye = (x, y, r = 5) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}" stroke="none"/><circle cx="${x - r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.38}" fill="#fff" stroke="none"/>`;
+  const sparkle = (x, y, r, c = '#FFC83D') =>
+    `<path d="M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r} Z" fill="${c}" stroke="none"/>`;
+
+  const ICONS = {
+    animali: iconWrap(`
+      <path d="M22 56 L25 14 L52 33 Z" fill="#FF9F43"/><path d="M98 56 L95 14 L68 33 Z" fill="#FF9F43"/>
+      <path d="M30 40 L32 25 L43 33 Z" fill="#FFB8CF" stroke="none"/><path d="M90 40 L88 25 L77 33 Z" fill="#FFB8CF" stroke="none"/>
+      <ellipse cx="60" cy="66" rx="41" ry="37" fill="#FF9F43"/>
+      <path d="M53 31 L55 42 M60 30 V43 M67 31 L65 42" fill="none" stroke="#D9731C"/>
+      <ellipse cx="60" cy="81" rx="19" ry="13" fill="#FFF4E4"/>
+      ${dotEye(44, 62, 6)}${dotEye(76, 62, 6)}
+      <circle cx="34" cy="78" r="6" fill="#FF8FB1" stroke="none" opacity=".75"/><circle cx="86" cy="78" r="6" fill="#FF8FB1" stroke="none" opacity=".75"/>
+      <path d="M54 74 H66 L60 81 Z" fill="#FF6B8B" stroke-width="3"/>
+      <path d="M60 81 Q57 88 51 86 M60 81 Q63 88 69 86" fill="none" stroke-width="3"/>
+      <path d="M28 73 L12 69 M28 81 L13 85 M92 73 L108 69 M92 81 L107 85" fill="none" stroke-width="3"/>`),
+    mare: iconWrap(`
+      <circle cx="20" cy="34" r="6" fill="#DFF5FF"/><circle cx="30" cy="18" r="4" fill="#DFF5FF"/>
+      <path d="M84 60 L110 36 Q115 60 110 84 Z" fill="#FF8A3D"/>
+      <path d="M42 37 Q58 12 80 38 Z" fill="#FF8A3D"/>
+      <path d="M50 83 Q60 102 74 82 Z" fill="#FF8A3D"/>
+      <ellipse cx="57" cy="60" rx="39" ry="28" fill="#FFC83D"/>
+      <path d="M52 33 Q44 60 52 87 L63 87 Q55 60 63 33 Z" fill="#fff" stroke-width="3"/>
+      <path d="M74 36 Q67 60 74 84 L81 80 Q75 60 81 40 Z" fill="#fff" stroke-width="3"/>
+      <ellipse cx="57" cy="60" rx="39" ry="28" fill="none"/>
+      <circle cx="34" cy="54" r="8" fill="#fff"/>${dotEye(34, 55, 4.2)}
+      <path d="M21 67 Q27 73 33 69" fill="none" stroke-width="3"/>
+      <path d="M8 104 Q20 96 32 104 Q44 112 56 104 Q68 96 80 104 Q92 112 104 104" fill="none" stroke="#7FD3F7" stroke-width="5"/>`),
+    veicoli: iconWrap(`
+      <ellipse cx="60" cy="97" rx="48" ry="5" fill="${INK}" opacity=".12" stroke="none"/>
+      <path d="M12 84 V67 Q12 57 24 56 L35 55 L47 37 Q49 34 53 34 H79 Q83 34 85 37 L96 55 L105 57 Q110 59 110 67 V84 Z" fill="#FF5E62"/>
+      <path d="M42 55 L52 42 H63 V55 Z" fill="#BFEAFF"/><path d="M69 55 V42 H80 L89 55 Z" fill="#BFEAFF"/>
+      <path d="M66 58 V78" fill="none" stroke-width="3"/>
+      <rect x="71" y="62" width="9" height="4" rx="2" fill="#fff" stroke-width="2.5"/>
+      <circle cx="104" cy="67" r="3.5" fill="#FFE98A" stroke-width="2.5"/>
+      <path d="M12 66 H18 V74 H12" fill="#FFB8CF" stroke-width="2.5"/>
+      <circle cx="35" cy="85" r="12" fill="${INK}"/><circle cx="35" cy="85" r="5" fill="#C9CCD6" stroke="none"/>
+      <circle cx="86" cy="85" r="12" fill="${INK}"/><circle cx="86" cy="85" r="5" fill="#C9CCD6" stroke="none"/>
+      `),
+    giardino: iconWrap(`
+      <rect x="56" y="66" width="8" height="46" rx="4" fill="#4CC36A"/>
+      <path d="M60 100 Q42 80 28 90 Q40 108 60 104 Z" fill="#4CC36A"/>
+      <path d="M60 90 Q78 70 92 80 Q82 98 60 94 Z" fill="#4CC36A"/>
+      ${[0, 1, 2, 3, 4, 5].map((i) => {
+        const a = (i / 6) * 2 * Math.PI - Math.PI / 2;
+        return `<circle cx="${f(60 + 23 * Math.cos(a))}" cy="${f(46 + 23 * Math.sin(a))}" r="15" fill="${i % 2 ? '#FFB8CF' : '#FF7FB0'}"/>`;
+      }).join('')}
+      <circle cx="60" cy="46" r="16" fill="#FFC83D"/>
+      ${dotEye(54, 43, 3)}${dotEye(66, 43, 3)}
+      <path d="M54 50 Q60 56 66 50" fill="none" stroke-width="3"/>
+      ${sparkle(102, 22, 8)}${sparkle(18, 60, 6, '#7FD3F7')}`),
+    spazio: iconWrap(`
+      ${sparkle(18, 22, 8)}${sparkle(102, 92, 7)}${sparkle(98, 20, 5, '#FFB8CF')}${sparkle(20, 96, 5, '#7FD3F7')}
+      <g transform="rotate(38 60 60)">
+        <path d="M50 88 Q52 106 60 116 Q68 106 70 88 Z" fill="#FF8A3D"/>
+        <path d="M55 89 Q57 100 60 106 Q63 100 65 89 Z" fill="#FFE98A" stroke="none"/>
+        <path d="M45 66 L30 84 L31 93 L46 86 Z" fill="#FF5E62"/>
+        <path d="M75 66 L90 84 L89 93 L74 86 Z" fill="#FF5E62"/>
+        <rect x="50" y="85" width="20" height="7" rx="2" fill="#A7A9B4"/>
+        <path d="M44 88 V46 Q44 24 60 8 Q76 24 76 46 V88 Z" fill="#F4F1FF"/>
+        <path d="M48.5 30 Q52 17 60 8 Q68 17 71.5 30 Z" fill="#FF5E62"/>
+        <path d="M44 88 V46 Q44 24 60 8 Q76 24 76 46 V88 Z" fill="none"/>
+        <circle cx="60" cy="52" r="10" fill="#7FD3F7"/>
+        <path d="M55 49 Q57 45 61 45" fill="none" stroke="#fff" stroke-width="3"/>
+        <path d="M60 70 V88" fill="none" stroke-width="3"/>
+      </g>`),
+  };
+
   const THEMES = [
-    { id: 'animali', name: 'Animali', emoji: '🐶', color: '#FFB547', drawings: animali },
-    { id: 'mare', name: 'Mare', emoji: '🐠', color: '#4FC3F7', drawings: mare },
-    { id: 'veicoli', name: 'Veicoli', emoji: '🚗', color: '#FF6B6B', drawings: veicoli },
-    { id: 'giardino', name: 'Giardino', emoji: '🌻', color: '#7ED957', drawings: giardino },
-    { id: 'spazio', name: 'Spazio', emoji: '🚀', color: '#9C7CF4', drawings: spazio },
+    { id: 'animali', name: 'Animali', color: '#FF9F43', drawings: animali },
+    { id: 'mare', name: 'Mare', color: '#2EB6E8', drawings: mare },
+    { id: 'veicoli', name: 'Veicoli', color: '#FF5E62', drawings: veicoli },
+    { id: 'giardino', name: 'Giardino', color: '#4CC36A', drawings: giardino },
+    { id: 'spazio', name: 'Spazio', color: '#7C5CFF', drawings: spazio },
   ];
+  THEMES.forEach((t) => { t.icon = ICONS[t.id]; });
 
   const buildSvg = (inner, size = 800) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="${size}" height="${size}">` +
     `<style>.l{fill:none}</style>` +
-    `<g fill="#fff" stroke="#222" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+    `<g fill="#fff" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
 
   window.SECCHIELLO_THEMES = THEMES;
   window.SECCHIELLO_BUILD_SVG = buildSvg;

@@ -13,6 +13,17 @@ Web app per colorare, pensata per bambini dai 3 ai 5 anni.
 
 Non ci sono testi da leggere: icone grandi e colori bastano per usarla.
 
+## Grafica
+
+- Font arrotondato **Fredoka**, incluso nel progetto
+- Illustrazioni dei temi disegnate su misura in SVG, nello stesso stile dei disegni da colorare (niente emoji, che cambiano da un dispositivo all'altro)
+- Tavolozza armonizzata; ogni tema ha il suo colore, ripreso nella galleria e nella cornice del foglio
+- Pulsanti con un colore per funzione (annulla giallo, cancella rosso, salva verde, avanti blu), così si riconoscono senza leggere
+
+## Crediti
+
+Il font Fredoka è distribuito con licenza SIL Open Font License 1.1 (vedi `fonts/OFL.txt`).
+
 ## Avvio
 
 È un sito statico senza dipendenze. Basta servirlo da una cartella qualsiasi:
@@ -33,6 +44,7 @@ Si può pubblicare così com'è su GitHub Pages, Netlify o qualunque hosting sta
 | `js/drawings.js` | I 50 disegni in SVG, divisi per tema |
 | `js/app.js` | Navigazione, secchiello (riempimento a scansione), annulla, salvataggi e suoni |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Installazione come app e uso offline |
+| `fonts/` | Font Fredoka (incluso per l'uso offline) |
 
 ## Aggiungere un disegno
 
